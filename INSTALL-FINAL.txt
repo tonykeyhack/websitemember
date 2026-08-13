@@ -1,0 +1,29 @@
+RLBX WEBSITE - FINAL PATCH
+==========================
+
+PENTING:
+1. Backup website dan database terlebih dahulu.
+2. Upload file patch sesuai folder.
+3. Jalankan roblox/migration_v4.sql SATU KALI di phpMyAdmin.
+4. Jangan jalankan migration dua kali.
+5. Setelah migration berhasil, login ulang admin/member.
+
+FILE YANG DIPATCH:
+- admin/members.php
+- admin/member_action.php
+- includes/functions.php
+- member/dashboard.php
+- member/download_hwid_sync.php
+- roblox/bind_hwid.php
+
+HASIL:
+- Form member mendukung Roblox User ID + Username opsional.
+- Copy Loader / Copy RLBX di dashboard member.
+- Sisa masa aktif menampilkan jam/menit saat kurang dari 1 hari.
+- HWID sync menggunakan token yang dapat dicabut saat reset.
+- Jika migration belum dijalankan, halaman tidak lagi fatal 500; fitur yang membutuhkan kolom baru akan memberi pesan jelas.
+
+Jika admin/member_action.php masih 500 setelah patch:
+- buka phpMyAdmin dan jalankan migration_v4.sql;
+- pastikan kolom hwid_token dan hwid_bound_at muncul di tabel member;
+- pastikan kolom roblox_user_id, roblox_username, roblox_bound_at juga ada.
